@@ -50,6 +50,11 @@ const { title = 'My Website', color = '#4051b5', items = ['Home', 'About me', 'W
   .ms__tip { margin-top: 0.5em; border: 1px solid #00b8a9; border-radius: 0.4em; overflow: hidden; }
   .ms__tip b { display: block; height: 1.4em; background: color-mix(in srgb, #00b8a9 18%, var(--ms-bg)); }
   .ms__tip i { display: block; height: 0.5em; margin: 0.7em; width: 70%; border-radius: 1em; background: var(--ms-soft); }
+  @media (max-width: 40rem) {
+    .ms { font-size: 0.68rem; }
+    .ms__body { padding: 1em; gap: 1em; }
+    .ms__search { padding-right: 0.6em; }
+  }
   @keyframes ms-pop { 0% { transform: translateX(-10px); opacity: 0; background: #fff1c2; } 100% { transform: none; opacity: 1; } }
   /* Build-up animation, used when a parent toggles .is-built */
   .ms-build .ms-part { opacity: 0; transform: translateY(12px); transition: opacity 0.5s, transform 0.5s; transition-delay: calc(var(--d) * 0.18s); }

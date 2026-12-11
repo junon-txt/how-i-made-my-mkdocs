@@ -40,6 +40,16 @@ const commits = [
   .ch__when { color: var(--muted); font-size: 0.9em; white-space: nowrap; }
   .ch__undo { margin-top: 1.4rem; display: inline-block; padding: 0.5rem 1rem; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 600; opacity: 0; transform: translateY(8px); transition: all 0.4s; }
   .ch.is-undo .ch__undo { opacity: 1; transform: none; }
+  @media (max-width: 40rem) {
+    .ch { padding: 1rem; }
+    .ch__folder { margin-bottom: 0.9rem; }
+    .ch__folder-icon { font-size: 1.7rem; }
+    .ch__folder strong { font-size: 1.05rem; }
+    .ch__list { gap: 0.5rem; }
+    .ch__list li { font-size: 0.88rem; margin-left: -2.1rem; padding: 0.4rem 0.6rem 0.4rem 0; }
+    .ch__dot { width: 2rem; height: 2rem; font-size: 0.95rem; }
+    .ch__undo { margin-top: 0.9rem; font-size: 0.85rem; padding: 0.4rem 0.8rem; }
+  }
 </style>
 
 <script>

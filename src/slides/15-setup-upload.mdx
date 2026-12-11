@@ -6,9 +6,13 @@ slug: github/setup/upload
 ---
 import UploadDemo from '../components/UploadDemo.astro';
 
-<p class="lead">
+<p class="lead upload-lead">
 <a class="btn btn--accent" href="https://github.com/junon-txt/how-i-made-my-mkdocs/releases/latest/download/mkdocs-template.zip">⬇ Download the template</a>
 &nbsp; unzip it, then in your repository click <span class="gh">Add file</span> → <span class="gh">Upload files</span>.
 </p>
 
 <UploadDemo />
+
+<style>{`
+@media (max-width: 40rem) { .upload-lead .btn { display: flex; justify-content: center; margin-bottom: 0.6rem; } }
+`}</style>

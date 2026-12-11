@@ -22,8 +22,9 @@ slug: github/register
 
 <style>{`
 .addr { text-align: center; }
-.addr__url { font-family: var(--mono); font-size: clamp(1.4rem, 3.2vw, 2.6rem) !important; font-weight: 700; letter-spacing: -0.02em; word-break: break-all; }
+.addr__url { font-family: var(--mono); font-size: min(2.6rem, 3.2vw + 0.6rem, 5.2vw) !important; white-space: nowrap; margin: 0.3rem 0 0; font-weight: 700; letter-spacing: -0.02em; word-break: break-all; }
 .addr__url mark { background: none; color: var(--accent); position: relative; }
 .addr__url mark::after { content: ''; position: absolute; left: 0; right: 0; bottom: -0.15em; height: 0.12em; border-radius: 1em; background: var(--warm); transform-origin: left; animation: addr-line 2.4s ease-in-out infinite; }
+@media (max-width: 40rem) { .addr { margin-top: -0.5rem; } }
 @keyframes addr-line { 0% { transform: scaleX(0); } 40%, 80% { transform: scaleX(1); } 100% { transform: scaleX(1); opacity: 0; } }
 `}</style>

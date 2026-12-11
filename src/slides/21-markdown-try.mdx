@@ -5,6 +5,10 @@ slug: markdown/try-it
 ---
 import Playground from '../components/Playground.astro';
 
-<p class="lead" style="max-width:none"><code>#</code> title · <code>**bold**</code> · <code>*italic*</code> · <code>- list</code> · <code>[link](https://…)</code></p>
+<p class="lead md-cheats" style="max-width:none"><code>#</code> title · <code>**bold**</code> · <code>*italic*</code> · <code>- list</code> · <code>[link](https://…)</code></p>
 
 <Playground />
+
+<style>{`
+@media (max-width: 40rem) { .md-cheats { font-size: 0.85rem !important; line-height: 2; } }
+`}</style>

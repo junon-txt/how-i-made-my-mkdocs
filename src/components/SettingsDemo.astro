@@ -31,6 +31,12 @@ import MiniSite from './MiniSite.astro';
   .sd.is-nav .sd__new { max-height: 2em; opacity: 1; }
   .sd__arrow { font-size: 2rem; color: var(--muted); }
   @media (max-width: 56rem) { .sd { grid-template-columns: 1fr; } .sd__arrow { transform: rotate(90deg); justify-self: center; } }
+  @media (max-width: 40rem) {
+    .sd { gap: 0.3rem; }
+    .sd__code { padding: 1.9rem 1rem 0.9rem; border-radius: 14px; }
+    .slide .sd__code pre { font-size: 0.78rem !important; line-height: 1.5; }
+    .sd__arrow { font-size: 1.3rem; }
+  }
 </style>
 
 <script>
