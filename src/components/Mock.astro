@@ -1,0 +1,17 @@
+---
+// A simplified drawing of a screen (not a real screenshot), with numbered markers.
+interface Props {
+  url: string;
+  caption?: string;
+}
+const { url, caption = 'Simplified drawing. The real screen has more things on it; look for the numbered parts.' } = Astro.props;
+---
+
+<figure class="browser mock-frame not-content">
+  <div class="browser__bar" aria-hidden="true">
+    <span class="browser__dots"><i></i><i></i><i></i></span>
+    <span class="browser__url">🔒 {url}</span>
+  </div>
+  <div class="mock"><slot /></div>
+  <figcaption>✏️ {caption}</figcaption>
+</figure>

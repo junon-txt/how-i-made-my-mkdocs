@@ -1,0 +1,88 @@
+---
+title: The settings file (mkdocs.yml)
+description: Understand and change mkdocs.yml, the settings file of your MkDocs website.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import ConfigBuilder from '~/components/ConfigBuilder.astro';
+import Gh from '~/components/Gh.astro';
+import Quiz from '~/components/Quiz.astro';
+import Term from '~/components/Term.astro';
+
+Every MkDocs website has one settings file called **`mkdocs.yml`**. It's written in
+<Term id="yaml">YAML</Term>, which is just a list of `name: value` lines.
+
+## Reading it, line by line
+
+Here is the important part of the template's settings file, with explanations:
+
+```yaml title="mkdocs.yml"
+# Lines starting with # are notes for humans. MkDocs ignores them.
+
+site_name: My Website                 # ← the title at the top of every page
+site_description: My personal website # ← a short summary, for Google
+site_author: Your Name                # ← you!
+
+nav:                                  # ← the menu on the left
+  - Home: index.md                    #   "Text in the menu": file name
+  - About me: about.md
+  - Writing tips: writing-tips.md
+
+theme:
+  name: material                      # ← use the Material theme
+  palette:
+    - scheme: default
+      primary: indigo                 # ← the main colour
+```
+
+## The 3 golden rules of YAML
+
+YAML is picky about a few things. If your website stops updating after you edit this file,
+it's almost always one of these:
+
+<Steps>
+
+1. **Spaces matter.** Lines that belong to something are pushed right with **spaces** (never the
+   <kbd>Tab</kbd> key). Keep the same alignment as the lines around them.
+
+2. **A space after the colon.** `site_name: My Website` ✅ — `site_name:My Website` ❌
+
+3. **Lists use a dash and a space.** `- About me: about.md` ✅ — `-About me: about.md` ❌
+
+</Steps>
+
+## Build your own settings
+
+Fill in the form and pick a colour. The settings file updates as you type. When you're happy, copy it.
+
+<ConfigBuilder />
+
+## How to change it on GitHub
+
+<Steps>
+
+1. Open your repository on GitHub and click the file `mkdocs.yml`.
+
+2. Click the ✏️ pencil icon (<Gh>Edit this file</Gh>) at the top right of the file.
+
+3. Change what you want, or select everything (<kbd>Ctrl</kbd> + <kbd>A</kbd>) and paste the version you built above.
+
+4. Click <Gh kind="green">Commit changes...</Gh>, then <Gh kind="green">Commit changes</Gh> again in the little window.
+
+5. Wait a minute and refresh your website. Your new name and colour are there!
+
+</Steps>
+
+<Aside type="caution" title="If you add a page, add it to the menu">
+When you create a new page (e.g. `docs/recipes.md`), add a line for it under `nav:` in `mkdocs.yml`.
+Otherwise it won't appear in the menu.
+</Aside>
+
+<Quiz
+  question="You want your website to be called <i>Grandma's Kitchen</i>. Which line is correct?"
+  options={[
+    { text: '<code>site_name:Grandma\'s Kitchen</code>', why: 'You need a space after the colon.' },
+    { text: '<code>site_name: Grandma\'s Kitchen</code>', correct: true, why: 'Name, colon, space, value. Perfect.' },
+    { text: '<code>Site Name = Grandma\'s Kitchen</code>', why: 'The setting is called site_name (lowercase, with an underscore) and uses a colon.' },
+  ]}
+/>

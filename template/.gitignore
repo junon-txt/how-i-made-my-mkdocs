@@ -1,0 +1,6 @@
+# The built website (GitHub builds it for you, no need to save it)
+site/
+
+# Python leftovers
+__pycache__/
+.venv/

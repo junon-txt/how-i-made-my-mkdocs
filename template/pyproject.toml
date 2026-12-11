@@ -1,0 +1,17 @@
+# OPTIONAL: only used if you preview the site on your own computer with Poetry.
+# You can delete this file if you only edit on github.com.
+[tool.poetry]
+name = "my-website"
+version = "0.1.0"
+description = "My personal website, made with MkDocs."
+authors = ["Your Name"]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.10"
+mkdocs = "^1.6"
+mkdocs-material = "^9.5"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

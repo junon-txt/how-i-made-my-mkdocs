@@ -1,0 +1,209 @@
+---
+title: 'A practical example: a recipe website'
+description: Turn the template into a real website, step by step, using only your browser.
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+import Checklist from '~/components/Checklist.astro';
+import Gh from '~/components/Gh.astro';
+import Term from '~/components/Term.astro';
+
+Time to make the website **yours**. As an example we'll turn the template into a small **recipe
+website** called *Grandma's Kitchen*. Feel free to use your own topic instead: a travel diary, notes
+for a book club, a portfolio... The steps are the same.
+
+Everything happens in your browser, on github.com. Keep your website open in another tab to watch
+it change.
+
+<Checklist
+  id="example"
+  title="Your mission"
+  items={[
+    'Rename the website',
+    'Rewrite the home page',
+    'Create a new recipe page',
+    'Add the new page to the menu',
+    'Add a picture',
+    'Delete the Writing tips page from the menu (optional)',
+  ]}
+/>
+
+## 1. Rename the website
+
+<Steps>
+
+1. In your repository, click `mkdocs.yml`, then the ✏️ pencil (<Gh>Edit this file</Gh>).
+
+2. Change the first settings:
+
+   ```yaml title="mkdocs.yml" del={1,2} ins={3,4}
+   site_name: My Website
+   site_description: My personal website, made with MkDocs.
+   site_name: Grandma's Kitchen
+   site_description: Family recipes, written down before we forget them.
+   ```
+
+3. Click <Gh kind="green">Commit changes...</Gh>. In the window, the message is pre-filled with
+   *"Update mkdocs.yml"*. You can write something clearer, like *"Rename the website"*. Click
+   <Gh kind="green">Commit changes</Gh>.
+
+4. Optional: watch the robot in the <Gh kind="tab">Actions</Gh> tab. When it's green, refresh your website.
+
+</Steps>
+
+<Aside type="tip" title="Commit messages are notes to your future self">
+Every saved change gets a message. Months later, the list of messages (the **history**) tells the story
+of your website, and lets you go back to any version. Short and descriptive is best.
+</Aside>
+
+## 2. Rewrite the home page
+
+Open `docs` → `index.md` → ✏️, and replace everything with your own text. For example:
+
+```md title="docs/index.md"
+# Welcome to Grandma's Kitchen
+
+These are the recipes our family has cooked for three generations.
+Pick one from the menu on the left!
+
+## Our favourites
+
+- [Sunday pancakes](pancakes.md)
+- Lemon cake *(coming soon)*
+
+!!! tip "Cooking tip"
+    Read the whole recipe before you start. Grandma insists.
+```
+
+Commit it. ✅
+
+<Aside type="note">
+The link to `pancakes.md` won't work yet: we create that page in the next step.
+</Aside>
+
+## 3. Create a new page
+
+<Steps>
+
+1. Open the `docs` folder in your repository.
+
+2. Click <Gh>Add file</Gh> → <Gh kind="menu">Create new file</Gh>. Because you're inside `docs`,
+   the new file will be created there.
+
+3. In the name box, type `pancakes.md`. **Lowercase, no spaces** (use dashes: `lemon-cake.md`).
+
+4. Write the page:
+
+   ```md title="docs/pancakes.md"
+   # Sunday pancakes
+
+   Makes about 10 pancakes. Takes 20 minutes.
+
+   ## Ingredients
+
+   - 1 cup of flour
+   - 1 cup of milk
+   - 1 egg
+   - A pinch of salt
+
+   ## Steps
+
+   1. Mix everything until smooth.
+   2. Heat a lightly buttered pan.
+   3. Pour a small ladle of batter, flip when bubbles appear.
+
+   - [ ] Buy maple syrup
+   ```
+
+5. Commit it.
+
+</Steps>
+
+## 4. Add it to the menu
+
+The new page exists, but it's not in the menu yet. Edit `mkdocs.yml` again:
+
+```yaml title="mkdocs.yml" ins={4}
+nav:
+  - Home: index.md
+  - About me: about.md
+  - Sunday pancakes: pancakes.md
+  - Writing tips: writing-tips.md
+```
+
+Commit, wait for the green check, refresh. Your recipe is in the menu! 🥞
+
+<details>
+<summary>🗂️ Bonus: menus with sections</summary>
+
+With many recipes, group them. Indent with **spaces**:
+
+```yaml title="mkdocs.yml"
+nav:
+  - Home: index.md
+  - Breakfast:
+      - Sunday pancakes: pancakes.md
+      - Porridge: porridge.md
+  - Desserts:
+      - Lemon cake: lemon-cake.md
+```
+
+You can also keep the files in sub-folders, like `docs/desserts/lemon-cake.md`, and write
+`desserts/lemon-cake.md` in the menu.
+
+</details>
+
+## 5. Add a picture
+
+<Steps>
+
+1. On your computer, find a photo. Rename it to something simple: `pancakes.jpg`
+   (lowercase, no spaces). Smaller is better: under 1 MB loads fast.
+
+2. In your repository, open the `docs` folder → <Gh>Add file</Gh> → <Gh kind="menu">Upload files</Gh>,
+   drop the photo in, and commit.
+
+3. Edit `docs/pancakes.md` and add, under the title:
+
+   ```md
+   ![A stack of golden pancakes](pancakes.jpg)
+   ```
+
+4. Commit. 📸
+
+</Steps>
+
+<Aside type="caution" title="Privacy check before uploading">
+Everything in a public repository is public, **forever** (old versions stay in the history even if you
+delete a file later). Before uploading, ask yourself: is there anything personal in this photo or text?
+Addresses, phone numbers, documents, faces of people who didn't agree, screenshots with passwords or
+codes... When in doubt, leave it out.
+</Aside>
+
+## 6. Tidy up (optional)
+
+The **Writing tips** page is useful while learning, but you may not want visitors to see it.
+Remove its line from `nav:` in `mkdocs.yml`. The file stays in your repository, so you can still
+read it on GitHub. MkDocs will warn about it in the robot's log; that's fine.
+
+## You did it! 🎉
+
+You now know the whole cycle: **edit → commit → wait → refresh**. That's all there is to
+running a website.
+
+<Tabs>
+<TabItem label="What next?">
+- Change the colour (see [the settings file](../mkdocs/settings-file/)).
+- Rewrite **About me**.
+- Look at **Writing tips** for boxes, tabs and checklists.
+- Share your address with friends and family!
+</TabItem>
+<TabItem label="Something broke?">
+- **The site didn't change:** check the <Gh kind="tab">Actions</Gh> tab. Still yellow? Wait. Red? Click it and
+  read the last lines of the failed step.
+- **Red after editing `mkdocs.yml`:** almost always spaces. Compare your lines with the examples above.
+- **A page shows "404":** check the file name in `nav:` matches the real file name exactly
+  (lowercase, `.md` at the end).
+- **Undo anything:** open the file → <Gh>History</Gh> → pick an older version → copy its text back.
+</TabItem>
+</Tabs>

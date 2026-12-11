@@ -1,0 +1,40 @@
+name: Release MkDocs template
+
+# Push a tag like "template-v1.0.0" to publish template/ as mkdocs-template.zip.
+on:
+  push:
+    tags: ["template-v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. template-v1.0.1)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Check the template builds
+        env:
+          NO_MKDOCS_2_WARNING: "true"
+        run: |
+          pip install -r template/requirements.txt
+          cd template && mkdocs build --strict && rm -rf site
+      - name: Zip the template (files at the root of the zip)
+        run: cd template && zip -r ../mkdocs-template.zip . -x 'site/*'
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          gh release create "$TAG" mkdocs-template.zip \
+            --title "MkDocs template ($TAG)" \
+            --notes "Minimal MkDocs + Material website that publishes itself to GitHub Pages. Download **mkdocs-template.zip**, unzip it and upload its contents to a new repository. Full guide: https://junon-txt.github.io/how-i-made-my-mkdocs/" \
+            --latest

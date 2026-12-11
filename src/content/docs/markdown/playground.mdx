@@ -1,0 +1,37 @@
+---
+title: Try Markdown yourself
+description: A live Markdown editor with challenges. Type on the left, see the result on the right.
+tableOfContents: false
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import MarkdownPlayground from '~/components/MarkdownPlayground.astro';
+
+The best way to learn Markdown is to play with it. Type in the box on the left and watch the right
+side change. Try to complete all the challenges at the bottom! You can't break anything. Use
+**↺ Reset** to start over.
+
+<MarkdownPlayground />
+
+<Aside type="note" title="Your text stays here">
+What you write is remembered in this browser only, so you can come back later. It's never sent anywhere.
+</Aside>
+
+<details>
+<summary>🆘 Cheat sheet</summary>
+
+| To get... | Type... |
+| --- | --- |
+| A big title | `# Title` |
+| A smaller title | `## Title` |
+| **Bold** | `**bold**` |
+| *Italic* | `*italic*` |
+| A list | `- item` (one per line) |
+| A numbered list | `1. item` |
+| A link | `[text](https://address.com)` |
+| A quote | `> quoted text` |
+| `Code` / technical words | `` `code` `` |
+
+</details>
+
+When you're ready, let's see how these text files become a website. 👉

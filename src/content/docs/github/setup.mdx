@@ -1,0 +1,228 @@
+---
+title: Set up your website project
+description: Create a repository, turn on GitHub Pages, upload the template and see your website online.
+---
+
+import { Aside, Steps, LinkButton, FileTree } from '@astrojs/starlight/components';
+import Checklist from '~/components/Checklist.astro';
+import Gh from '~/components/Gh.astro';
+import Mock from '~/components/Mock.astro';
+import Quiz from '~/components/Quiz.astro';
+import Term from '~/components/Term.astro';
+import UrlPredictor from '~/components/UrlPredictor.astro';
+
+This is the most important chapter. In about 10 minutes you will have **a real website online**.
+There are 4 parts:
+
+1. **Create** a repository (your project folder on GitHub).
+2. **Switch on** GitHub Pages.
+3. **Upload** the template files.
+4. **Watch** the robot publish your website.
+
+<Aside type="note" title="Don't worry about understanding everything">
+In this chapter you'll follow steps a bit blindly. The next chapters (Markdown and MkDocs)
+explain what the files you're uploading actually are.
+</Aside>
+
+## Part 1: Create a repository
+
+<Mock url="github.com/new">
+  <h5>Create a new repository</h5>
+  <div class="row">
+    <span class="field">Owner <span class="select">your-username</span></span>
+    <span style="padding-bottom:0.3rem">/</span>
+    <span class="field">Repository name <span class="num">1</span><span class="input filled">my-website</span></span>
+  </div>
+  <div class="row"><span class="field">Description <span class="muted">(optional)</span><span class="input">My personal website</span></span></div>
+  <hr />
+  <div class="row"><span class="field">Visibility <span class="num">2</span></span> <span class="select">Public</span></div>
+  <div class="row"><span class="toggle">Add README</span> <span class="num">3</span></div>
+  <hr />
+  <div class="row" style="justify-content:flex-end"><span class="num">4</span><span class="gh gh--green">Create repository</span></div>
+</Mock>
+
+<Steps>
+
+1. Go to GitHub and click the **+** button at the top right, then <Gh kind="menu">New repository</Gh>.
+   Or use this shortcut:
+
+   <LinkButton href="https://github.com/new" target="_blank" icon="external" variant="secondary">Open "New repository"</LinkButton>
+
+2. <span class="num-ref">1</span> **Repository name**: this becomes the second part of your website
+   address. Use lowercase and dashes, like `my-website` or `recipes`.
+
+3. <span class="num-ref">2</span> **Visibility: Public**. Free GitHub accounts can only publish
+   websites from public repositories. (Public means anyone can see your files, which is fine: they
+   are going to be a public website anyway!)
+
+4. <span class="num-ref">3</span> **Add README: turn it on.** This creates a first file so the
+   project isn't empty. (In some versions of the page this is a checkbox called
+   _"Add a README file"_.)
+
+5. <span class="num-ref">4</span> Click <Gh kind="green">Create repository</Gh>. 🎉
+
+</Steps>
+
+Check what your address will be:
+
+<UrlPredictor />
+
+## Part 2: Switch on GitHub Pages
+
+We need to tell GitHub: _"publish this repository as a website, using the robot"_.
+
+<Mock url="github.com/your-username/my-website/settings/pages">
+  <div class="bar"><span>Code</span><span>Issues</span><span>Actions</span><span class="on">Settings <span class="num">1</span></span></div>
+  <div class="side">
+    <ul>
+      <li>General</li>
+      <li class="group">Code and automation</li>
+      <li>Branches</li>
+      <li>Actions</li>
+      <li class="on">Pages <span class="num">2</span></li>
+    </ul>
+    <div>
+      <h5>GitHub Pages</h5>
+      <strong>Build and deployment</strong>
+      <p>Source <span class="num">3</span></p>
+      <span class="select">GitHub Actions</span>
+      <p style="margin-top:0.75rem" class="muted">Use a suggested workflow, browse all workflows, or create your own.</p>
+    </div>
+  </div>
+</Mock>
+
+<Steps>
+
+1. <span class="num-ref">1</span> In your new repository, click the <Gh kind="tab">⚙ Settings</Gh>
+   tab (at the top; on small screens it may be hidden under a **…** menu).
+
+2. <span class="num-ref">2</span> In the left menu, find **Code and automation** and click
+   <Gh kind="menu">Pages</Gh>.
+
+3. <span class="num-ref">3</span> Under **Build and deployment** → **Source**, open the dropdown
+   and choose <Gh>GitHub Actions</Gh>. It saves on its own; there is no save button.
+
+</Steps>
+
+<Aside type="caution">
+If the dropdown says **Deploy from a branch**, change it! With that option GitHub would try to
+show your raw files instead of building a proper website.
+
+You may see GitHub suggest some workflows (like "Jekyll" or "Static HTML"). **Ignore them**: our
+template already comes with its own.
+</Aside>
+
+## Part 3: Upload the template
+
+<Steps>
+
+1. **Download the template** (a small `.zip` file):
+
+   <LinkButton href="https://github.com/junon-txt/how-i-made-my-mkdocs/releases/latest/download/mkdocs-template.zip" icon="download">Download mkdocs-template.zip</LinkButton>
+
+2. **Unzip it.** In your **Downloads** folder, right-click `mkdocs-template.zip` →
+   **Extract All…** → **Extract**. A folder called `mkdocs-template` opens. Inside you'll see:
+
+   <FileTree>
+   - .github/ the robot's instructions
+   - docs/ your pages
+   - .gitignore
+   - mkdocs.yml the settings file
+   - pyproject.toml
+   - README.md
+   - requirements.txt
+   </FileTree>
+
+3. **Open the upload page.** Go back to your repository's main page (click the <Gh kind="tab">Code</Gh>
+   tab), then click <Gh>Add file</Gh> → <Gh kind="menu">Upload files</Gh>.
+
+4. **Drag the files in.** In the `mkdocs-template` folder, press <kbd>Ctrl</kbd> + <kbd>A</kbd> to select
+   **everything inside** (don't drag the `mkdocs-template` folder itself!), then drag it all onto the
+   GitHub page.
+
+5. **Save.** Scroll down and click <Gh kind="green">Commit changes</Gh>.
+
+</Steps>
+
+<Mock url="github.com/your-username/my-website/upload/main">
+  <div class="drop">📂 Drag files here to add them to your repository<br /><span class="muted">Or choose your files</span></div>
+  <div class="files" style="margin-top:0.75rem">
+    <div><span>Files to upload</span><span class="num">✓</span></div>
+    <div>📁 .github/workflows/deploy.yml</div>
+    <div>📁 docs/index.md, about.md, writing-tips.md</div>
+    <div>📄 mkdocs.yml, requirements.txt, ...</div>
+  </div>
+  <div class="row" style="justify-content:flex-end"><span class="gh gh--green">Commit changes</span></div>
+</Mock>
+
+<Aside type="caution" title="Important: the .github folder must be uploaded">
+The folder starting with a dot, `.github`, contains the robot's instructions. Without it, nothing gets
+published. After uploading, your repository's file list should show a `.github` folder. If it's missing,
+open <Gh>Add file</Gh> → <Gh kind="menu">Upload files</Gh> again and drag just the `.github` folder.
+</Aside>
+
+## Part 4: Watch the robot work
+
+<Steps>
+
+1. Click the <Gh kind="tab">▶ Actions</Gh> tab at the top of your repository.
+
+2. You'll see a run called **Publish website**, or the name of your commit. Next to it:
+   - <span style="color:#9a6700">🟡 yellow circle</span>: the robot is working. Wait about a minute.
+   - <span style="color:#1a7f37">✅ green check</span>: done! Your website is online.
+   - <span style="color:#cf222e">❌ red cross</span>: something went wrong. See the box below.
+
+3. Click on the green run. Under the **deploy** step you'll see a link to your website. Click it! 🎉
+
+</Steps>
+
+<Mock url="github.com/your-username/my-website/actions">
+  <h5>All workflows</h5>
+  <div class="files">
+    <div><span>2 workflow runs</span></div>
+    <div><span class="ok">✓</span> <b>Add files via upload</b> <span class="muted">Publish website #1 · main</span></div>
+    <div><span class="run">●</span> <b>Update index.md</b> <span class="muted">Publish website #2 · main · in progress</span></div>
+  </div>
+</Mock>
+
+<details>
+<summary>❌ My run has a red cross. What now?</summary>
+
+The most common causes:
+
+- **Pages is not set to "GitHub Actions"** (Part 2). Fix the setting, then in the Actions tab click
+  the failed run and press <Gh>Re-run all jobs</Gh>.
+- **The files are inside a sub-folder.** If your repository shows a single `mkdocs-template` folder
+  instead of `docs`, `mkdocs.yml` etc., the files were uploaded one level too deep. Delete that folder
+  and upload the files *inside* it.
+- **A typo in `mkdocs.yml`.** Click the failed run, then the red step, and read the last lines. They
+  usually mention the line of the file with the problem.
+
+</details>
+
+<Aside type="tip" title="Bookmark your website">
+Your address is shown in **Settings → Pages** too (_"Your site is live at…"_). You can also
+show it on your repository's main page: click the ⚙ gear next to **About** (on the right) and tick
+**Use your GitHub Pages website**.
+</Aside>
+
+<Checklist
+  id="setup"
+  title="Your website is ready when..."
+  items={[
+    'I created a <b>public</b> repository',
+    'In Settings → Pages, Source is <b>GitHub Actions</b>',
+    'I uploaded the template files (and I can see the <code>.github</code> folder)',
+    'The Actions tab shows a green check ✅',
+    'I opened my website and it says <i>Welcome to my website</i>',
+  ]}
+/>
+
+<Quiz
+  question="Your repository shows only one folder called <code>mkdocs-template</code>, and the robot fails. Why?"
+  options={[
+    { text: 'The template is broken.', why: 'The template works; the problem is where the files ended up.' },
+    { text: 'The files were uploaded inside an extra folder. They must be at the top level of the repository.', correct: true, why: 'Right! MkDocs looks for mkdocs.yml at the top. Upload the contents of the folder, not the folder itself.' },
+    { text: 'I need a paid account.', why: 'A free account is enough for a public website.' },
+  ]}
+/>

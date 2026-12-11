@@ -1,0 +1,118 @@
+---
+const colors = ['indigo', 'blue', 'light-blue', 'cyan', 'teal', 'green', 'lime', 'orange', 'deep-orange', 'red', 'pink', 'purple', 'deep-purple', 'brown', 'grey', 'blue-grey', 'black'];
+const swatch: Record<string, string> = {
+  indigo: '#4051b5', blue: '#2094f3', 'light-blue': '#02a6f2', cyan: '#00bdd6', teal: '#009485', green: '#4cae4f',
+  lime: '#cbdc38', orange: '#ffa724', 'deep-orange': '#ff6e42', red: '#ef5552', pink: '#e92063', purple: '#ab47bd',
+  'deep-purple': '#7e56c2', brown: '#795649', grey: '#757575', 'blue-grey': '#546d78', black: '#000000',
+};
+---
+
+<div class="tool not-content" data-config-builder>
+  <p class="tool__label">🛠️ Build your settings file</p>
+  <div class="tool__grid">
+    <label>Website name <input type="text" data-f="name" value="My Website" /></label>
+    <label>Your name <input type="text" data-f="author" value="Your Name" /></label>
+    <label class="tool__wide">One-sentence description <input type="text" data-f="desc" value="My personal website, made with MkDocs." /></label>
+  </div>
+  <fieldset class="tool__colors">
+    <legend>Main color</legend>
+    {
+      colors.map((c, i) => (
+        <label class="swatch" title={c} style={`--c:${swatch[c]}`}>
+          <input type="radio" name="cb-color" value={c} checked={i === 0} />
+          <span class="sr-only">{c}</span>
+        </label>
+      ))
+    }
+  </fieldset>
+  <label class="tool__check"><input type="checkbox" data-f="dark" checked /> Add a dark-mode switch 🌙</label>
+  <div class="tool__preview" data-preview>
+    <div class="mini-site">
+      <div class="mini-site__header" data-ph><span data-pname>My Website</span><span data-pdark>🌙</span></div>
+      <div class="mini-site__body"><div class="mini-site__nav"><i></i><i></i><i></i></div><div class="mini-site__text"><i></i><i></i><i></i><i></i></div></div>
+    </div>
+    <p class="tool__note">A rough preview of your site's colors.</p>
+  </div>
+  <div class="tool__code">
+    <div class="tool__code-head"><span>mkdocs.yml</span><button type="button" data-copy>📋 Copy</button></div>
+    <pre><code data-out></code></pre>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-config-builder]').forEach((root) => {
+    const f = (k: string) => root.querySelector<HTMLInputElement>(`[data-f="${k}"]`)!;
+    const out = root.querySelector<HTMLElement>('[data-out]')!;
+    const q = (s: string) => {
+      // Quote a value for YAML only when it needs it.
+      const v = s.trim();
+      return /^[\w][\w .,!'’()-]*$/.test(v) && !/:\s|\s#/.test(v) ? v : JSON.stringify(v);
+    };
+    const render = () => {
+      const color = root.querySelector<HTMLInputElement>('input[name="cb-color"]:checked')!.value;
+      const dark = f('dark').checked;
+      const name = f('name').value || 'My Website';
+      const palette = dark
+        ? `  palette:
+    - scheme: default
+      primary: ${color}
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: ${color}
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode`
+        : `  palette:
+    primary: ${color}`;
+      out.textContent = `site_name: ${q(name)}
+site_description: ${q(f('desc').value)}
+site_author: ${q(f('author').value)}
+docs_dir: docs
+
+nav:
+  - Home: index.md
+  - About me: about.md
+  - Writing tips: writing-tips.md
+
+theme:
+  name: material
+  language: en
+${palette}
+  features:
+    - navigation.instant
+    - navigation.top
+    - search.suggest
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+`;
+      const sw = (root.querySelector(`input[value="${color}"]`)!.parentElement as HTMLElement).style.getPropertyValue('--c');
+      (root.querySelector('[data-ph]') as HTMLElement).style.background = sw;
+      root.querySelector('[data-pname]')!.textContent = name;
+      (root.querySelector('[data-pdark]') as HTMLElement).hidden = !dark;
+    };
+    root.addEventListener('input', render);
+    root.querySelector<HTMLButtonElement>('[data-copy]')!.addEventListener('click', async (e) => {
+      const btn = e.currentTarget as HTMLButtonElement;
+      try {
+        await navigator.clipboard.writeText(out.textContent ?? '');
+        btn.textContent = '✅ Copied!';
+      } catch {
+        btn.textContent = 'Select the text and press Ctrl+C';
+      }
+      setTimeout(() => (btn.textContent = '📋 Copy'), 2000);
+    });
+    render();
+  });
+</script>

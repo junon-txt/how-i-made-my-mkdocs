@@ -1,0 +1,56 @@
+---
+title: What is GitHub?
+description: GitHub explained in plain words, no programming knowledge needed.
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+import Quiz from '~/components/Quiz.astro';
+import Term from '~/components/Term.astro';
+
+**GitHub is a website where people keep their projects online.** Think of it as a mix of
+three things you already know:
+
+<CardGrid>
+  <Card title="Like Google Drive or OneDrive" icon="cloud-download">
+    Your files are stored online, safe, and you can reach them from any computer.
+  </Card>
+  <Card title="Like an 'undo' history" icon="clock">
+    Every change you save is remembered forever. You can always see what changed and go back.
+  </Card>
+  <Card title="Like a free web host" icon="rocket">
+    It can turn your files into a public website, at no cost. This is the part we care about most!
+  </Card>
+</CardGrid>
+
+## Who uses it?
+
+Millions of programmers use GitHub to work on software together. But you **don't need to be a
+programmer**. Writers, teachers, students and hobbyists use it to keep notes, books and websites.
+We will only use a tiny, friendly part of it.
+
+## The words you will see
+
+GitHub has its own vocabulary. Here are the only words you need. You can always come back here
+or check the [glossary](../../glossary/).
+
+| GitHub word | What it means in plain words |
+| --- | --- |
+| <Term id="repository">Repository</Term> (or **repo**) | A project folder that lives on GitHub. Your website will be one repository. |
+| <Term id="commit">Commit</Term> | Saving a change. Every commit has a short note, like _"Added my recipe page"_. |
+| <Term id="pages">GitHub Pages</Term> | The free service that shows a repository as a website. |
+| <Term id="actions">GitHub Actions</Term> | Little robots that do jobs for you, like building your website every time you save. |
+
+<Aside type="note" title="Git vs GitHub">
+You may also hear about **Git**. Git is the program that keeps the history of changes; GitHub is
+the website built around it. In this guide we only use the website, so you can forget about Git
+for now.
+</Aside>
+
+<Quiz
+  question="Which sentence best describes GitHub, for what we want to do?"
+  options={[
+    { text: 'A program I must install to write code.', why: 'You don\'t need to install anything. GitHub is a website you use in your browser.' },
+    { text: 'A website that stores my files, remembers every change, and can publish them as a website.', correct: true, why: 'That\'s exactly how we will use it.' },
+    { text: 'A paid service for big companies.', why: 'Big companies do use it, but everything we need is free.' },
+  ]}
+/>

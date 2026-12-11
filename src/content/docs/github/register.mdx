@@ -1,0 +1,87 @@
+---
+title: Create your GitHub account
+description: Sign up for a free GitHub account, step by step, and keep it safe.
+---
+
+import { Aside, Steps, LinkButton } from '@astrojs/starlight/components';
+import Checklist from '~/components/Checklist.astro';
+import Gh from '~/components/Gh.astro';
+import Quiz from '~/components/Quiz.astro';
+import Term from '~/components/Term.astro';
+import UrlPredictor from '~/components/UrlPredictor.astro';
+
+If you already have a GitHub account, skip to the [next chapter](../setup/). Otherwise, this
+takes about 5 minutes. You only need an **email address**.
+
+## First, choose your username wisely
+
+Your <Term id="username">username</Term> is important: **it becomes part of your website address**.
+Try a few below to see how your address would look:
+
+<UrlPredictor />
+
+<Aside type="tip" title="Good usernames are...">
+- **Short and easy to say**: you will share it with people.
+- **Lowercase**, with dashes instead of spaces: `maria-lopez`, not `Maria Lopez`.
+- **Something you won't regret** in 5 years. `cool-dude-99` might age badly. 😄
+</Aside>
+
+## Sign up
+
+<LinkButton href="https://github.com/signup" target="_blank" icon="external">Open the GitHub sign-up page</LinkButton>
+
+<Steps>
+
+1. **Enter your email** and click <Gh>Continue</Gh>.
+
+2. **Create a password.** Use a long one (a short sentence works great, like
+   `purple-bicycle-under-the-moon`). Save it in your browser or password manager.
+
+3. **Enter your username**, the one you chose above. GitHub tells you if it is already taken.
+
+4. **Solve the little puzzle** that proves you are a human.
+
+5. **Check your email.** GitHub sends you a code. Copy it into the page.
+
+6. **Skip the questions** about teams and programming if you want. They don't matter for us.
+   If you are asked to pick a plan, choose **Free**.
+
+</Steps>
+
+## Keep your account safe
+
+<Aside type="caution" title="Turn on two-factor authentication (2FA)">
+GitHub will ask you to turn on **2FA**: besides your password, you confirm it's you with your
+phone (an authenticator app or a passkey). Please do it. It's the single best way to keep your
+account (and your website) from being stolen.
+
+You'll find it under your profile picture (top right) → <Gh kind="menu">Settings</Gh> →
+<Gh kind="menu">Password and authentication</Gh>.
+</Aside>
+
+<Aside type="danger" title="Never share these">
+Nobody needs your **password**, your **2FA codes** or your **recovery codes**: not this guide, not a
+friend helping you, not "GitHub support" in an email. Also, if some website ever shows you a
+**token** (a long secret string, often starting with `ghp_` or `github_pat_`), treat it like a
+password. **This guide never asks you for any of them.**
+</Aside>
+
+<Checklist
+  id="register"
+  title="Before moving on"
+  items={[
+    'I have a GitHub account',
+    'I confirmed my email address',
+    'I know my username (it will be in my website address)',
+    'I saved my password somewhere safe',
+    'I turned on two-factor authentication (2FA)',
+  ]}
+/>
+
+<Quiz
+  question="Your username is <code>sam-cooks</code>. Someone sends you an email: <i>&quot;GitHub security: reply with your password to keep your account.&quot;</i> What do you do?"
+  options={[
+    { text: 'Reply with my password, it says GitHub.', why: 'GitHub will never ask for your password by email. This is a scam (phishing).' },
+    { text: 'Ignore it (or report it as spam). Real GitHub never asks for my password.', correct: true, why: 'Exactly. Your password and codes are only typed on github.com itself.' },
+  ]}
+/>

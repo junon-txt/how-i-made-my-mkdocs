@@ -1,0 +1,20 @@
+---
+title: Glossary
+description: Every technical word used in this guide, explained in plain language.
+---
+
+import { glossary } from '~/data/glossary';
+
+All the technical words of this guide, in plain language. In the chapters, these words have a
+dotted underline: hover over them (or tap) to see the explanation.
+
+<dl class="glossary">
+  {Object.entries(glossary)
+    .sort((a, b) => a[1].term.localeCompare(b[1].term))
+    .map(([id, g]) => (
+      <>
+        <dt id={id}>{g.term}</dt>
+        <dd>{g.short}</dd>
+      </>
+    ))}
+</dl>

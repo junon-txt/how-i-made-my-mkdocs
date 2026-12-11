@@ -1,0 +1,117 @@
+---
+const starter = `# My first page
+
+Hello! This is **bold** and this is *italic*.
+
+## Things I like
+
+- Coffee
+- Long walks
+
+Visit [GitHub](https://github.com) to see more.
+`;
+const challenges = [
+  { test: '^#\\s+\\S', text: 'Write a big title (a line that starts with <code>#</code> and a space)' },
+  { test: '^##\\s+\\S', text: 'Write a smaller title with <code>##</code>' },
+  { test: '\\*\\*[^*\\s][^*]*\\*\\*', text: 'Make a word <strong>bold</strong> with <code>**two stars**</code>' },
+  { test: '(^|[^*])\\*[^*\\s][^*]*\\*(?!\\*)', text: 'Make a word <em>italic</em> with <code>*one star*</code>' },
+  { test: '^\\s*[-*]\\s+\\S', text: 'Make a list (lines starting with <code>-</code> and a space)' },
+  { test: '^\\s*\\d+\\.\\s+\\S', text: 'Make a numbered list (<code>1.</code> <code>2.</code> <code>3.</code>)' },
+  { test: '\\[[^\\]]+\\]\\([^)]+\\)', text: 'Add a link: <code>[text](https://address)</code>' },
+  { test: '^>\\s*\\S', text: 'Write a quote (a line starting with <code>&gt;</code>)' },
+];
+---
+
+<div class="playground not-content" data-playground>
+  <div class="playground__toolbar">
+    <span class="playground__hint">✍️ Type on the left, see the result on the right.</span>
+    <span class="playground__actions">
+      <button type="button" data-insert="**bold**" title="Bold"><b>B</b></button>
+      <button type="button" data-insert="*italic*" title="Italic"><i>I</i></button>
+      <button type="button" data-insert="\n## Title\n" title="Title">H</button>
+      <button type="button" data-insert="\n- item\n" title="List">• List</button>
+      <button type="button" data-insert="[text](https://example.com)" title="Link">🔗 Link</button>
+      <button type="button" data-reset class="playground__reset">↺ Reset</button>
+    </span>
+  </div>
+  <div class="playground__panes">
+    <label class="playground__pane">
+      <span class="playground__label">What you write (Markdown)</span>
+      <textarea spellcheck="false" data-input data-starter={starter}>{starter}</textarea>
+    </label>
+    <div class="playground__pane">
+      <span class="playground__label">What visitors see (website)</span>
+      <div class="playground__preview sl-markdown-content" data-preview></div>
+    </div>
+  </div>
+  <div class="playground__challenges">
+    <strong>🎯 Challenges</strong> <span data-score></span>
+    <ul>
+      {challenges.map((c) => <li data-test={c.test}><span class="tick" aria-hidden="true" /><span set:html={c.text} /></li>)}
+    </ul>
+  </div>
+</div>
+
+<script>
+  import { Marked } from 'marked';
+  import { getValue, setValue } from '../scripts/progress';
+
+  const escapeHtml = (s: string) =>
+    s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  const marked = new Marked({
+    gfm: true,
+    breaks: false,
+    renderer: {
+      // Never render raw HTML typed by the reader: show it as text instead.
+      html({ text }) {
+        return escapeHtml(text);
+      },
+      link({ href, text }) {
+        const safe = /^(https?:|mailto:|#|\.{0,2}\/|[\w-]+\.md)/i.test(href) ? href : '#';
+        return `<a href="${escapeHtml(safe)}" target="_blank" rel="noopener noreferrer">${escapeHtml(text)}</a>`;
+      },
+      image({ text }) {
+        return `<span class="playground__img">🖼️ picture: ${escapeHtml(text || 'no description')}</span>`;
+      },
+    },
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-playground]').forEach((root) => {
+    const input = root.querySelector<HTMLTextAreaElement>('[data-input]')!;
+    const preview = root.querySelector<HTMLElement>('[data-preview]')!;
+    const tests = [...root.querySelectorAll<HTMLElement>('[data-test]')];
+    const score = root.querySelector<HTMLElement>('[data-score]')!;
+    const saved = getValue('playground');
+    if (saved) input.value = saved;
+
+    const render = () => {
+      preview.innerHTML = marked.parse(input.value) as string;
+      let n = 0;
+      tests.forEach((li) => {
+        const ok = new RegExp(li.dataset.test!, 'm').test(input.value);
+        li.classList.toggle('is-done', ok);
+        if (ok) n++;
+      });
+      score.textContent = n === tests.length ? '🏆 All challenges complete!' : `${n} of ${tests.length} complete`;
+      setValue('playground', input.value === input.dataset.starter ? '' : input.value);
+    };
+
+    input.addEventListener('input', render);
+    root.querySelectorAll<HTMLButtonElement>('[data-insert]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const ins = btn.dataset.insert!.replace(/\\n/g, '\n');
+        const { selectionStart: s, selectionEnd: e, value } = input;
+        input.value = value.slice(0, s) + ins + value.slice(e);
+        input.focus();
+        input.selectionStart = input.selectionEnd = s + ins.length;
+        render();
+      }),
+    );
+    root.querySelector('[data-reset]')!.addEventListener('click', () => {
+      input.value = input.dataset.starter!;
+      render();
+    });
+    render();
+  });
+</script>

@@ -1,0 +1,60 @@
+---
+title: How we will use GitHub
+description: The role GitHub plays in making and publishing your website.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Flow from '~/components/Flow.astro';
+import Quiz from '~/components/Quiz.astro';
+import Term from '~/components/Term.astro';
+
+GitHub will do **three jobs** for us. You set them up once, then you just write.
+
+## Job 1: keep your files
+
+Your website is a small folder of files: a settings file and one text file per page. That folder
+lives on GitHub as a <Term id="repository">repository</Term>. You can open, edit and create files
+directly in your browser, like in an online document editor.
+
+## Job 2: build the website, automatically
+
+Text files are not a website yet. Something has to turn them into real web pages. That's the job
+of **MkDocs** (chapter 3). The nice part: you don't run MkDocs yourself. A
+<Term id="actions">GitHub Actions</Term> robot runs it for you **every time you save a change**.
+
+## Job 3: put it online
+
+Once the robot has built the pages, <Term id="pages">GitHub Pages</Term> publishes them at your
+own address. Usually within a minute or two after you save.
+
+## The whole loop
+
+This is what happens every time you change something. Press play:
+
+<Flow
+  steps={[
+    { icon: '📝', title: 'You edit a page', text: 'In your browser, on github.com.' },
+    { icon: '💾', title: 'You commit', text: 'Click the green <b>Commit changes</b> button.' },
+    { icon: '🤖', title: 'The robot wakes up', text: 'GitHub Actions runs MkDocs to build the site.' },
+    { icon: '🚀', title: 'It\'s live!', text: 'About 1 minute later, refresh your website.' },
+  ]}
+/>
+
+<Aside type="tip" title="The robot is already written for you">
+The robot follows a recipe file called a <Term id="workflow">workflow</Term>. The template in this
+guide includes one that just works, so you never have to write or understand it.
+</Aside>
+
+## What we will NOT use
+
+GitHub has many features for programmers: branches, pull requests, issues, forks... You can
+safely ignore all of them. If you see those words, they are not for you (yet).
+
+<Quiz
+  question="You fixed a typo on your home page and clicked <b>Commit changes</b>. What do you need to do to update your public website?"
+  options={[
+    { text: 'Download MkDocs and run it myself.', why: 'No need! The GitHub Actions robot runs MkDocs for you.' },
+    { text: 'Nothing. Wait a minute or two and refresh the website.', correct: true, why: 'Saving (committing) is enough. The robot builds and publishes automatically.' },
+    { text: 'Email GitHub support so they publish it.', why: 'Everything is automatic, no humans involved.' },
+  ]}
+/>

@@ -1,0 +1,61 @@
+# ---------------------------------------------------------------
+#  mkdocs.yml  -  the settings file of your website
+#  Lines that start with "#" are notes for humans. MkDocs ignores them.
+#  Change the text after the ":" and save. That's it!
+# ---------------------------------------------------------------
+
+# The name shown at the top of every page.
+site_name: My Website
+
+# A one-sentence description (used by search engines).
+site_description: My personal website, made with MkDocs.
+
+# Who wrote it.
+site_author: Your Name
+
+# The folder where your pages live.
+docs_dir: docs
+
+# The menu on the left. Add a line here for every new page.
+# Format:  - Text shown in the menu: file-name.md
+nav:
+  - Home: index.md
+  - About me: about.md
+  - Writing tips: writing-tips.md
+
+# How the website looks.
+theme:
+  name: material
+  language: en
+  palette:
+    # Light mode
+    - scheme: default
+      primary: indigo   # Try: red, pink, purple, blue, teal, green, orange, brown
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    # Dark mode
+    - scheme: slate
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.top
+    - search.suggest
+    - content.code.copy
+
+# Extra writing super-powers (boxes, tabs, checklists...).
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true

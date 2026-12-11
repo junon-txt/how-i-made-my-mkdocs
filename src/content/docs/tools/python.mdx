@@ -1,0 +1,147 @@
+---
+title: Python (optional)
+description: Install Python on Windows and preview your MkDocs website on your own computer.
+---
+
+import { Aside, Steps, Tabs, TabItem, LinkButton } from '@astrojs/starlight/components';
+import Checklist from '~/components/Checklist.astro';
+import Gh from '~/components/Gh.astro';
+import Term from '~/components/Term.astro';
+
+<Aside type="note" title="Optional chapter">
+You only need this if you want to **preview** your site on your computer. Your website works without it.
+</Aside>
+
+## What is Python?
+
+Python is a popular programming language. You will **not** write Python. You need it only because
+MkDocs is made with it, the same way you need a PDF reader to open a PDF.
+
+## Step 1: Install Python
+
+<Steps>
+
+1. Go to the official Python website:
+
+   <LinkButton href="https://www.python.org/downloads/windows/" target="_blank" icon="external" variant="secondary">python.org/downloads/windows</LinkButton>
+
+   Download the latest **Windows installer (64-bit)** of a stable Python 3 version.
+
+   <Aside type="danger" title="Only download from python.org">
+   Avoid "free download" websites that offer Python: they sometimes bundle unwanted programs.
+   </Aside>
+
+2. Run the file you downloaded. On the first screen, **tick the box "Add python.exe to PATH"**
+   at the bottom. This is the step people forget!
+
+3. Click **Install Now** and wait. If Windows asks *"Do you want to allow this app to make changes?"*, click **Yes**.
+
+4. When it says **Setup was successful**, close the window.
+
+</Steps>
+
+## Step 2: Meet the terminal
+
+To use Python you type commands in a <Term id="terminal">terminal</Term>: a window where you write
+instructions instead of clicking. It looks scary, but you'll only type a handful of commands, always
+copied from this guide.
+
+<Tabs>
+<TabItem label="Windows 11">
+Click **Start**, type **Terminal** and open **Terminal** (or **Windows PowerShell**).
+</TabItem>
+<TabItem label="Windows 10">
+Click **Start**, type **PowerShell** and open **Windows PowerShell**.
+</TabItem>
+</Tabs>
+
+Type this and press <kbd>Enter</kbd>:
+
+```powershell
+python --version
+```
+
+If you see something like `Python 3.13.1`, it worked! 🎉
+
+<details>
+<summary>It says "python is not recognized" or opens the Microsoft Store</summary>
+
+- **Close the terminal and open a new one.** Terminals only notice new programs when they start.
+- If it still fails, you probably missed the **"Add python.exe to PATH"** box. Run the installer
+  again, choose **Modify** → **Next**, and tick **Add Python to environment variables**.
+- Try `py --version` instead. If that works, use `py` instead of `python` in the commands below.
+
+</details>
+
+## Step 3: Get your website's files on your computer
+
+Your files live on GitHub. To preview them you need a copy on your computer.
+
+<Tabs>
+<TabItem label="Easiest: Download ZIP">
+On your repository page, click the green <Gh kind="green">Code</Gh> button → <Gh kind="menu">Download ZIP</Gh>.
+Unzip it (right-click → **Extract All…**).
+
+Good for a quick look. But changes you make on your computer won't go back to GitHub automatically:
+you'd have to upload the changed files by hand (<Gh>Add file</Gh> → <Gh kind="menu">Upload files</Gh>).
+</TabItem>
+<TabItem label="Better: GitHub Desktop">
+[GitHub Desktop](https://desktop.github.com/) is a free app that keeps a folder on your computer
+in sync with GitHub, with buttons instead of commands.
+
+1. Install it and sign in with your GitHub account (in the app, not on a third-party site).
+2. **File → Clone repository**, pick `my-website`, choose a folder.
+3. When you change files, the app lists them. Write a short note and click **Commit to main**, then **Push origin**.
+</TabItem>
+</Tabs>
+
+## Step 4: Preview your website
+
+<Steps>
+
+1. Open your website's folder in File Explorer (the one containing `mkdocs.yml`).
+
+2. Open a terminal **in that folder**:
+   - **Windows 11:** right-click on empty space in the folder → **Open in Terminal**.
+   - **Windows 10:** hold <kbd>Shift</kbd>, right-click on empty space → **Open PowerShell window here**.
+
+3. Install MkDocs (only the first time):
+
+   ```powershell
+   python -m pip install -r requirements.txt
+   ```
+
+4. Start the preview:
+
+   ```powershell
+   python -m mkdocs serve
+   ```
+
+5. Open **http://127.0.0.1:8000** in your browser. That's your website, running only on your computer!
+
+6. Edit any `.md` file with a text editor (Notepad works) and save. The browser page **refreshes on its own**. ✨
+
+7. To stop the preview, go back to the terminal and press <kbd>Ctrl</kbd> + <kbd>C</kbd>.
+
+</Steps>
+
+<Aside type="note" title="A big warning about &quot;MkDocs 2.0&quot;?">
+When the preview starts you may see a boxed warning about **MkDocs 2.0**. It's a notice for developers
+about a future version. The template is locked to the current version (1.x), so you can ignore it.
+</Aside>
+
+<Aside type="tip" title="A nicer text editor">
+Notepad works, but the free [Visual Studio Code](https://code.visualstudio.com/) colours your Markdown and
+YAML, shows mistakes, and has a built-in terminal. Completely optional.
+</Aside>
+
+<Checklist
+  id="python"
+  title="Python checklist"
+  items={[
+    'I installed Python from python.org with <b>Add python.exe to PATH</b> ticked',
+    '<code>python --version</code> shows a version number',
+    'I have my website\'s files on my computer',
+    '<code>python -m mkdocs serve</code> runs and I can open http://127.0.0.1:8000',
+  ]}
+/>

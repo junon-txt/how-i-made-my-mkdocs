@@ -1,0 +1,44 @@
+---
+interface Step {
+  icon: string;
+  title: string;
+  text: string;
+}
+interface Props {
+  steps: Step[];
+}
+const { steps } = Astro.props;
+---
+
+<ol class="flow not-content" data-flow>
+  {
+    steps.map((s, i) => (
+      <li class="flow__step" style={`--i:${i}`}>
+        <span class="flow__icon" aria-hidden="true">{s.icon}</span>
+        <strong>{s.title}</strong>
+        <span class="flow__text" set:html={s.text} />
+      </li>
+    ))
+  }
+</ol>
+<div class="flow-controls not-content">
+  <button type="button" class="flow__play" data-flow-play>▶ Play the animation</button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-flow-play]').forEach((btn) => {
+    const flow = btn.parentElement!.previousElementSibling as HTMLElement;
+    btn.addEventListener('click', () => {
+      const steps = [...flow.querySelectorAll<HTMLElement>('.flow__step')];
+      steps.forEach((s) => s.classList.remove('is-active'));
+      btn.disabled = true;
+      steps.forEach((s, i) =>
+        setTimeout(() => {
+          steps.forEach((x) => x.classList.remove('is-active'));
+          s.classList.add('is-active');
+          if (i === steps.length - 1) setTimeout(() => (btn.disabled = false), 900);
+        }, i * 1100),
+      );
+    });
+  });
+</script>
