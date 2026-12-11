@@ -4,7 +4,7 @@ A friendly, interactive, step-by-step tutorial for **non-technical people** on p
 website with GitHub, Markdown and [MkDocs](https://www.mkdocs.org/) (Material theme), hosted on
 GitHub Pages.
 
-👉 **Read it here: <https://junon-txt.github.io/how-i-made-my-mkdocs/>**
+👉 **Read it here: <https://robin.ar/how-i-made-my-mkdocs/>**
 
 ## What's in this repository
 

@@ -36,5 +36,5 @@ jobs:
         run: |
           gh release create "$TAG" mkdocs-template.zip \
             --title "MkDocs template ($TAG)" \
-            --notes "Minimal MkDocs + Material website that publishes itself to GitHub Pages. Download **mkdocs-template.zip**, unzip it and upload its contents to a new repository. Full guide: https://junon-txt.github.io/how-i-made-my-mkdocs/" \
+            --notes "Minimal MkDocs + Material website that publishes itself to GitHub Pages. Download **mkdocs-template.zip**, unzip it and upload its contents to a new repository. Full guide: https://robin.ar/how-i-made-my-mkdocs/" \
             --latest

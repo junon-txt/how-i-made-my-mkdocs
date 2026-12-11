@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 export default defineConfig({
-  site: 'https://junon-txt.github.io',
+  site: 'https://robin.ar',
   base: '/how-i-made-my-mkdocs',
   trailingSlash: 'always',
   integrations: [
