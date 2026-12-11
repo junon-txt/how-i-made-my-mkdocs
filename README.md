@@ -10,22 +10,21 @@ GitHub Pages.
 
 | Path | What it is |
 | --- | --- |
-| `src/content/docs/` | The tutorial pages (MDX). |
-| `src/components/` | Interactive widgets: progress tracker, quizzes, Markdown playground, config builder... |
-| `src/data/` | Chapter list and glossary. |
+| `src/slides/` | One `.mdx` file per slide. The file name sets the order; frontmatter sets title, chapter and URL. |
+| `src/components/` | The animations and the Markdown playground. |
+| `src/layouts/Deck.astro` | The slide frame: progress bar, contents menu, keyboard/swipe navigation. |
 | `template/` | The minimal MkDocs website readers download (released as `mkdocs-template.zip`). |
-| `.github/workflows/deploy.yml` | Builds the tutorial and deploys it to GitHub Pages; also checks the template builds. |
+| `.github/workflows/deploy.yml` | Builds the slides and deploys them to GitHub Pages; also checks the template builds. |
 | `.github/workflows/release-template.yml` | Publishes `template/` as a release asset when a `template-v*` tag is pushed. |
 
-The tutorial itself is built with [Astro Starlight](https://starlight.astro.build/), chosen for its
-reader-friendly navigation, search and components. The *subject* of the tutorial is MkDocs.
+The tutorial is a small [Astro](https://astro.build/) slide deck. Its *subject* is MkDocs.
 
 ## Develop
 
 ```powershell
 npm install
 npm run dev        # http://localhost:4321/how-i-made-my-mkdocs/
-npm run build      # static site in dist/
+npm run build      # static site in dist/ (use ← → to move between slides)
 ```
 
 Preview the template:

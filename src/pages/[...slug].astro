@@ -1,0 +1,13 @@
+---
+import Deck from '../layouts/Deck.astro';
+import { slides } from '../lib/slides';
+
+export function getStaticPaths() {
+  return slides.map((s, index) => ({ params: { slug: s.slug || undefined }, props: { index } }));
+}
+
+const { index } = Astro.props;
+const { Content } = slides[index];
+---
+
+<Deck index={index}><Content /></Deck>

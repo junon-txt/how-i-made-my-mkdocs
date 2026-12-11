@@ -1,9 +1,0 @@
----
-// A small imitation of a GitHub button / menu item, so readers know what to look for.
-interface Props {
-  kind?: 'green' | 'default' | 'tab' | 'menu' | 'field';
-}
-const { kind = 'default' } = Astro.props;
----
-
-<span class={`gh gh--${kind}`}><slot /></span>

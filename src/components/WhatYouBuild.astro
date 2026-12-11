@@ -1,0 +1,64 @@
+---
+import MiniSite from './MiniSite.astro';
+const url = 'https://your-name.github.io/my-website/';
+---
+
+<div class="wyb" data-wyb data-url={url}>
+  <div class="window wyb__win ms-build">
+    <div class="window__bar">
+      <span class="window__dots"><i></i><i></i><i></i></span>
+      <span class="window__url"><span data-url-text></span><span class="wyb__caret"></span></span>
+    </div>
+    <MiniSite />
+  </div>
+  <ul class="wyb__tags">
+    <li style="--i:0">Your own address</li>
+    <li style="--i:1">Search</li>
+    <li style="--i:2">Dark mode</li>
+    <li style="--i:3">Free</li>
+  </ul>
+</div>
+
+<style is:global>
+  .wyb { position: relative; }
+  .wyb__win { transform: perspective(1400px) rotateX(4deg); transform-origin: top; }
+  .wyb__caret { display: inline-block; width: 2px; height: 1em; background: var(--accent); vertical-align: -0.15em; margin-left: 1px; animation: wyb-blink 1s steps(1) infinite; }
+  @keyframes wyb-blink { 50% { opacity: 0; } }
+  .wyb__url-host { color: var(--ink); font-weight: 700; }
+  .wyb__tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; padding: 0; margin: 1.4rem 0 0; }
+  .wyb__tags li { padding: 0.45rem 1rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-weight: 600; opacity: 0; transform: translateY(8px); transition: all 0.4s; transition-delay: calc(var(--i) * 0.15s); }
+  .wyb.is-tags .wyb__tags li { opacity: 1; transform: none; }
+  .wyb.is-tags .wyb__tags li:nth-child(3) { background: #1e2029; color: #fff; border-color: #1e2029; }
+</style>
+
+<script>
+  import { onSlide, sequence, reducedMotion } from '../lib/lifecycle';
+  onSlide('[data-wyb]', (root) => {
+    const url = root.dataset.url!;
+    const out = root.querySelector<HTMLElement>('[data-url-text]')!;
+    const win = root.querySelector<HTMLElement>('.wyb__win')!;
+    const ms = root.querySelector<HTMLElement>('[data-ms]')!;
+    const show = (n: number) => {
+      // highlight "your-name" once fully typed
+      const t = url.slice(0, n);
+      out.innerHTML = t.replace('your-name', '<span class="wyb__url-host">your-name</span>');
+    };
+    if (reducedMotion()) {
+      show(url.length);
+      win.classList.add('is-built');
+      root.classList.add('is-tags');
+      return;
+    }
+    const steps: [number, () => void][] = [
+      [600, () => { show(0); win.classList.remove('is-built'); ms.classList.remove('is-dark'); root.classList.remove('is-tags'); }],
+    ];
+    for (let i = 1; i <= url.length; i++) steps.push([45, () => show(i)]);
+    steps.push(
+      [1600, () => win.classList.add('is-built')],
+      [1400, () => root.classList.add('is-tags')],
+      [2200, () => ms.classList.add('is-dark')],
+      [3500, () => ms.classList.remove('is-dark')],
+    );
+    return sequence(steps);
+  });
+</script>

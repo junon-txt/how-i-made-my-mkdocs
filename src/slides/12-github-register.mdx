@@ -1,0 +1,29 @@
+---
+title: Create your account
+chapter: 1 · GitHub
+slug: github/register
+---
+
+<div class="split">
+<div>
+<ol class="steps">
+<li>Go to <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a></li>
+<li>Enter your email and a password</li>
+<li>Choose a <strong>username</strong></li>
+<li>Type the code GitHub emails you</li>
+</ol>
+<p class="note">🔒 <span>Turn on <strong>two-factor authentication</strong>. Never share your password or codes. This guide will never ask for them.</span></p>
+</div>
+<div class="addr">
+<p class="small">Choose your username carefully. It becomes your address:</p>
+<p class="addr__url">https://<mark>username</mark>.github.io/…</p>
+</div>
+</div>
+
+<style>{`
+.addr { text-align: center; }
+.addr__url { font-family: var(--mono); font-size: clamp(1.4rem, 3.2vw, 2.6rem) !important; font-weight: 700; letter-spacing: -0.02em; word-break: break-all; }
+.addr__url mark { background: none; color: var(--accent); position: relative; }
+.addr__url mark::after { content: ''; position: absolute; left: 0; right: 0; bottom: -0.15em; height: 0.12em; border-radius: 1em; background: var(--warm); transform-origin: left; animation: addr-line 2.4s ease-in-out infinite; }
+@keyframes addr-line { 0% { transform: scaleX(0); } 40%, 80% { transform: scaleX(1); } 100% { transform: scaleX(1); opacity: 0; } }
+`}</style>

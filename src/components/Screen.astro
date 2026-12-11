@@ -1,0 +1,33 @@
+---
+// A browser window around a simplified drawing of a GitHub page.
+interface Props { url: string }
+const { url } = Astro.props;
+---
+
+<figure class="screen window">
+  <div class="window__bar"><span class="window__dots"><i></i><i></i><i></i></span><span class="window__url">{url}</span></div>
+  <div class="screen__body"><slot /></div>
+</figure>
+
+<style is:global>
+  .screen { margin: 0; }
+  .screen__body { padding: clamp(1.2rem, 2.5vw, 2rem); font-size: clamp(0.95rem, 1.3vw, 1.1rem); color: #1f2328; }
+  .screen__body h3 { margin: 0 0 1rem; font-size: 1.35em; }
+  .m-row { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; margin: 0.9rem 0; }
+  .m-label { font-weight: 600; min-width: 6.5em; }
+  .m-input { padding: 0.35em 0.8em; border: 1px solid #d0d7de; border-radius: 8px; min-width: 10em; background: #fff; }
+  .m-select { padding: 0.35em 0.8em; border: 1px solid #d0d7de; border-radius: 8px; background: #f6f8fa; font-weight: 600; }
+  .m-select::after { content: ' ▾'; color: #57606a; }
+  .m-toggle { display: inline-block; width: 2.3em; height: 1.3em; border-radius: 999px; background: #1f883d; position: relative; }
+  .m-toggle::after { content: ''; position: absolute; right: 0.15em; top: 0.15em; width: 1em; height: 1em; border-radius: 50%; background: #fff; }
+  .m-hr { border: none; border-top: 1px solid #e5e7eb; margin: 1.1rem 0; }
+  .m-tabs { display: flex; gap: 1.4em; border-bottom: 1px solid #e5e7eb; margin: -0.4rem 0 1.2rem; color: #57606a; }
+  .m-tabs span { padding-bottom: 0.5em; }
+  .m-tabs .on { color: #1f2328; font-weight: 600; border-bottom: 2px solid #fd8c73; }
+  .m-side { display: grid; grid-template-columns: 9em 1fr; gap: 1.5em; }
+  .m-side ul { list-style: none; margin: 0; padding: 0; color: #57606a; display: grid; gap: 0.45em; }
+  .m-side li.on { color: #1f2328; font-weight: 600; box-shadow: inset 3px 0 0 #0969da; padding-left: 0.6em; }
+  .mk { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%; background: var(--warm); color: #111; font-weight: 800; font-size: 0.8em; box-shadow: 0 0 0 4px rgb(245 158 11 / 0.25); animation: mk-pulse 2s infinite; }
+  @keyframes mk-pulse { 50% { box-shadow: 0 0 0 8px rgb(245 158 11 / 0.08); } }
+  .steps .mk { animation: none; vertical-align: 0.1em; margin-right: 0.3em; }
+</style>

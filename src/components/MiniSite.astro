@@ -1,0 +1,57 @@
+---
+// A drawn, simplified MkDocs Material website. Parents animate it through data-ms-* hooks.
+interface Props {
+  title?: string;
+  color?: string;
+  items?: string[];
+  active?: number;
+  highlight?: number;
+  heading?: string;
+}
+const { title = 'My Website', color = '#4051b5', items = ['Home', 'About me', 'Writing tips'], active = 0, highlight = -1, heading = 'Welcome!' } = Astro.props;
+---
+
+<div class="ms" data-ms style={`--ms-color:${color}`}>
+  <div class="ms__head ms-part" style="--d:0">
+    <span class="ms__logo"></span>
+    <span class="ms__title" data-ms-title>{title}</span>
+    <span class="ms__search">⌕ Search</span>
+    <span class="ms__moon" aria-hidden="true">◐</span>
+  </div>
+  <div class="ms__body">
+    <ul class="ms__nav ms-part" style="--d:1" data-ms-nav>
+      {items.map((it, i) => <li class:list={[{ on: i === active, hl: i === highlight }]}>{it}</li>)}
+    </ul>
+    <div class="ms__page">
+      <div class="ms__h ms-part" style="--d:2">{heading}</div>
+      <i class="ms-part" style="--d:3"></i><i class="ms-part" style="--d:3.3"></i><i class="ms-part short" style="--d:3.6"></i>
+      <div class="ms__tip ms-part" style="--d:4.5"><b></b><i></i></div>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  .ms { --ms-bg: #fff; --ms-ink: #1f2328; --ms-line: #e8e8ec; --ms-soft: #f3f3f6; background: var(--ms-bg); color: var(--ms-ink); font-size: clamp(0.75rem, 1.15vw, 1rem); transition: background 0.6s, color 0.6s; }
+  .ms.is-dark { --ms-bg: #1e2029; --ms-ink: #e6e6ef; --ms-line: #343744; --ms-soft: #2b2e3a; }
+  .ms__head { display: flex; align-items: center; gap: 0.8em; padding: 0.8em 1.2em; background: var(--ms-color); color: #fff; transition: background 0.8s; }
+  .ms__logo { width: 1.2em; height: 1.2em; border-radius: 0.3em; background: rgb(255 255 255 / 0.85); }
+  .ms__title { font-weight: 700; flex: 1; white-space: nowrap; }
+  .ms__search { background: rgb(255 255 255 / 0.18); border-radius: 0.4em; padding: 0.2em 1.6em 0.2em 0.6em; font-size: 0.85em; }
+  .ms__body { display: grid; grid-template-columns: 28% 1fr; gap: 1.4em; padding: 1.4em 1.4em 1.8em; }
+  .ms__nav { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; gap: 0.5em; font-size: 0.9em; }
+  .ms__nav li { padding: 0.15em 0.5em; border-radius: 0.35em; transition: all 0.4s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ms__nav li.on { color: var(--ms-color); font-weight: 700; }
+  .ms__nav li.hl { background: #fff1c2; color: #6b4e00; font-weight: 700; }
+  .ms__nav li.is-new { animation: ms-pop 0.6s ease-out; }
+  .ms__page { display: grid; gap: 0.6em; align-content: start; }
+  .ms__h { font-size: 1.6em; font-weight: 300; margin-bottom: 0.2em; }
+  .ms__page > i { display: block; height: 0.55em; border-radius: 1em; background: var(--ms-soft); }
+  .ms__page > i.short { width: 60%; }
+  .ms__tip { margin-top: 0.5em; border: 1px solid #00b8a9; border-radius: 0.4em; overflow: hidden; }
+  .ms__tip b { display: block; height: 1.4em; background: color-mix(in srgb, #00b8a9 18%, var(--ms-bg)); }
+  .ms__tip i { display: block; height: 0.5em; margin: 0.7em; width: 70%; border-radius: 1em; background: var(--ms-soft); }
+  @keyframes ms-pop { 0% { transform: translateX(-10px); opacity: 0; background: #fff1c2; } 100% { transform: none; opacity: 1; } }
+  /* Build-up animation, used when a parent toggles .is-built */
+  .ms-build .ms-part { opacity: 0; transform: translateY(12px); transition: opacity 0.5s, transform 0.5s; transition-delay: calc(var(--d) * 0.18s); }
+  .ms-build.is-built .ms-part { opacity: 1; transform: none; }
+</style>

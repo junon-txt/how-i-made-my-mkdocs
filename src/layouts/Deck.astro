@@ -1,0 +1,120 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { slides, chapters, href } from '../lib/slides';
+import '../styles/deck.css';
+
+interface Props {
+  index: number;
+}
+const { index } = Astro.props;
+const slide = slides[index];
+const prev = slides[index - 1];
+const next = slides[index + 1];
+const progress = ((index + 1) / slides.length) * 100;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{slide.slug ? `${slide.title} · How I made my MkDocs` : 'How I made my MkDocs'}</title>
+    <meta name="description" content="A short, visual guide to publishing your own free website with GitHub, Markdown and MkDocs. No coding needed." />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="canonical" href={new URL(href(slide.slug), Astro.site)} />
+    <ClientRouter />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href={href('')}>How I made my MkDocs</a>
+      <span class="where">{slide.chapter}{slide.step && <span class="where__step"> · {slide.step}</span>}</span>
+      <button class="menu-btn" type="button" data-open-menu aria-haspopup="dialog">Contents</button>
+      <div class="bar" aria-hidden="true"><div class="bar__fill" style={`width:${progress}%`} transition:name="progress"></div></div>
+    </header>
+
+    <main class="slide" transition:animate="fade" data-index={index} data-prev={prev && href(prev.slug)} data-next={next && href(next.slug)}>
+      <div class={`slide__inner${slide.wide ? ' slide__inner--wide' : ''}`}>
+        <h1>{slide.title}</h1>
+        <slot />
+      </div>
+    </main>
+
+    <nav class="pager" aria-label="Slides">
+      {prev ? <a class="pager__prev" href={href(prev.slug)} aria-label={`Previous: ${prev.title}`}>←</a> : <span class="pager__prev is-off">←</span>}
+      <span class="pager__count">{index + 1} / {slides.length}</span>
+      {next ? (
+        <a class="pager__next" href={href(next.slug)}>
+          <span class="pager__label">Next</span> {next.title} <span aria-hidden="true">→</span>
+        </a>
+      ) : (
+        <a class="pager__next" href={href('')}>Start again ↺</a>
+      )}
+    </nav>
+
+    <dialog class="menu" data-menu>
+      <div class="menu__head">
+        <strong>Contents</strong>
+        <button type="button" data-close-menu aria-label="Close">✕</button>
+      </div>
+      <div class="menu__grid">
+        {chapters.map((ch) => (
+          <section>
+            <h2>{ch}</h2>
+            <ol>
+              {slides.map((s, i) => s.chapter === ch && (
+                <li><a href={href(s.slug)} aria-current={i === index ? 'page' : undefined}>{s.title}</a></li>
+              ))}
+            </ol>
+          </section>
+        ))}
+      </div>
+    </dialog>
+
+    <script>
+      import { navigate } from 'astro:transitions/client';
+
+      const slideEl = () => document.querySelector<HTMLElement>('main.slide');
+      const typing = (t: EventTarget | null) =>
+        t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+
+      // Keyboard: arrows to move between slides
+      document.addEventListener('keydown', (e) => {
+        if (typing(e.target) || e.altKey || e.ctrlKey || e.metaKey) return;
+        if (document.querySelector('dialog[open]')) return;
+        const s = slideEl();
+        if (!s) return;
+        if ((e.key === 'ArrowRight' || e.key === 'PageDown') && s.dataset.next) navigate(s.dataset.next);
+        if ((e.key === 'ArrowLeft' || e.key === 'PageUp') && s.dataset.prev) navigate(s.dataset.prev);
+      });
+
+      // Touch: swipe left/right
+      let x0: number | null = null;
+      let y0 = 0;
+      document.addEventListener('touchstart', (e) => {
+        if (typing(e.target)) return;
+        x0 = e.touches[0].clientX;
+        y0 = e.touches[0].clientY;
+      }, { passive: true });
+      document.addEventListener('touchend', (e) => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        const dy = e.changedTouches[0].clientY - y0;
+        x0 = null;
+        const s = slideEl();
+        if (!s || Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx)) return;
+        if (dx < 0 && s.dataset.next) navigate(s.dataset.next);
+        if (dx > 0 && s.dataset.prev) navigate(s.dataset.prev);
+      });
+
+      // Contents menu
+      document.addEventListener('click', (e) => {
+        const t = e.target as HTMLElement;
+        const menu = document.querySelector<HTMLDialogElement>('[data-menu]');
+        if (!menu) return;
+        if (t.closest('[data-open-menu]')) menu.showModal();
+        else if (t.closest('[data-close-menu]') || t === menu || t.closest('.menu a')) menu.close();
+      });
+    </script>
+  </body>
+</html>

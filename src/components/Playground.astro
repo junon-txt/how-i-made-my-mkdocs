@@ -1,0 +1,47 @@
+---
+const starter = `# Hello!
+
+This is **bold** and this is *italic*.
+
+- One thing
+- Another thing
+
+[A link](https://example.com)
+`;
+---
+
+<div class="pg" data-pg>
+  <label class="pg__pane pg__src">
+    <span class="mt__label">Type here</span>
+    <textarea spellcheck="false" data-in data-starter={starter}>{starter}</textarea>
+  </label>
+  <div class="pg__pane pg__view">
+    <span class="mt__label">Result</span>
+    <div class="md-view" data-view></div>
+  </div>
+  <button type="button" class="pg__reset" data-reset>↺ Start over</button>
+</div>
+
+<style is:global>
+  .pg { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .pg__pane { position: relative; border-radius: var(--radius); padding: 2.4rem 1.6rem 1.6rem; min-height: clamp(320px, 52vh, 520px); display: flex; flex-direction: column; }
+  .pg__src { background: #1f1d2b; color: #e9e6f5; }
+  .pg__src textarea { flex: 1; background: none; border: none; color: inherit; resize: none; font-family: var(--mono); font-size: clamp(1rem, 1.5vw, 1.25rem); line-height: 1.6; outline: none; caret-color: #fbbf24; }
+  .pg__view { background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); overflow: auto; }
+  .pg__reset { position: absolute; right: 0; top: -3.2rem; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 0.4rem 1rem; color: var(--muted); }
+  .pg__reset:hover { color: var(--ink); border-color: var(--ink); }
+  @media (max-width: 50rem) { .pg { grid-template-columns: 1fr; } .pg__pane { min-height: 220px; } }
+</style>
+
+<script>
+  import { onSlide } from '../lib/lifecycle';
+  import { md } from './md-render';
+  onSlide('[data-pg]', (root) => {
+    const input = root.querySelector<HTMLTextAreaElement>('[data-in]')!;
+    const view = root.querySelector<HTMLElement>('[data-view]')!;
+    const render = () => (view.innerHTML = md.parse(input.value) as string);
+    input.addEventListener('input', render);
+    root.querySelector('[data-reset]')!.addEventListener('click', () => { input.value = input.dataset.starter!; render(); input.focus(); });
+    render();
+  });
+</script>

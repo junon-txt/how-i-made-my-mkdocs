@@ -1,0 +1,22 @@
+---
+title: Put it in the menu
+chapter: 5 · Practice
+step: 3 of 3
+slug: example/menu
+---
+import MiniSite from '../components/MiniSite.astro';
+
+<div class="split split--even">
+<div>
+<p class="lead">Add one line under <code>nav:</code> in <code>mkdocs.yml</code>.</p>
+
+```yaml
+nav:
+  - Home: index.md
+  - About me: about.md
+  - Pancakes: pancakes.md
+```
+
+</div>
+<div class="window"><MiniSite title="Grandma's Kitchen" color="#009485" items={['Home', 'About me', 'Pancakes']} active={2} highlight={2} heading="Sunday pancakes" /></div>
+</div>

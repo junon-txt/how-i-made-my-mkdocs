@@ -1,0 +1,58 @@
+---
+const commits = [
+  { icon: '📄', msg: 'Created my website', when: '3 days ago' },
+  { icon: '✏️', msg: 'Fixed a typo on the home page', when: 'yesterday' },
+  { icon: '🥞', msg: 'Added the pancake recipe', when: 'just now' },
+];
+---
+
+<div class="ch" data-ch>
+  <div class="ch__folder">
+    <span class="ch__folder-icon">📁</span>
+    <div><strong>my-website</strong><span>History</span></div>
+  </div>
+  <ol class="ch__list">
+    {commits.map((c, i) => (
+      <li style={`--i:${i}`}>
+        <span class="ch__dot">{c.icon}</span>
+        <span class="ch__msg">{c.msg}</span>
+        <span class="ch__when">{c.when}</span>
+      </li>
+    ))}
+  </ol>
+  <div class="ch__undo">↺ Go back to any version, any time</div>
+</div>
+
+<style is:global>
+  .ch { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: clamp(1.2rem, 3vw, 2rem); }
+  .ch__folder { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1.4rem; }
+  .ch__folder-icon { font-size: 2.4rem; }
+  .ch__folder div { display: flex; flex-direction: column; }
+  .ch__folder strong { font-size: 1.3rem; }
+  .ch__folder span { color: var(--muted); }
+  .ch__list { list-style: none; margin: 0; padding: 0 0 0 1.1rem; border-left: 3px solid var(--line); display: grid; gap: 1.1rem; }
+  .ch__list li { display: grid; grid-template-columns: auto 1fr auto; gap: 0.8rem; align-items: center; margin-left: -2.45rem; padding: 0.6rem 0.9rem 0.6rem 0; border-radius: 12px; opacity: 0; transform: translateX(-16px); transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s; font-size: clamp(1rem, 1.5vw, 1.2rem); }
+  .ch__list li.is-in { opacity: 1; transform: none; }
+  .ch__list li.is-target { background: var(--accent-soft); }
+  .ch__dot { width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border-radius: 50%; background: #fff; border: 2px solid var(--line); font-size: 1.2rem; }
+  .ch__list li.is-target .ch__dot { border-color: var(--accent); }
+  .ch__msg { font-weight: 600; }
+  .ch__when { color: var(--muted); font-size: 0.9em; white-space: nowrap; }
+  .ch__undo { margin-top: 1.4rem; display: inline-block; padding: 0.5rem 1rem; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 600; opacity: 0; transform: translateY(8px); transition: all 0.4s; }
+  .ch.is-undo .ch__undo { opacity: 1; transform: none; }
+</style>
+
+<script>
+  import { onSlide, sequence, reducedMotion } from '../lib/lifecycle';
+  onSlide('[data-ch]', (root) => {
+    const items = [...root.querySelectorAll<HTMLElement>('.ch__list li')];
+    if (reducedMotion()) { items.forEach((li) => li.classList.add('is-in')); root.classList.add('is-undo'); return; }
+    return sequence([
+      [700, () => { items.forEach((li) => li.classList.remove('is-in', 'is-target')); root.classList.remove('is-undo'); }],
+      [900, () => items[0].classList.add('is-in')],
+      [900, () => items[1].classList.add('is-in')],
+      [1400, () => items[2].classList.add('is-in')],
+      [3200, () => { root.classList.add('is-undo'); items[0].classList.add('is-target'); }],
+    ]);
+  });
+</script>
